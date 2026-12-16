@@ -43,7 +43,7 @@ const Auth = () => {
             </div>
             <div className="form-group">
               <label htmlFor="password" className="form-label">Password</label>
-              <input type="password" id="password" name="password" className="form-input" {...register("password", { required: "Password is required", minLength: { value: 6, message: "Password must be at least 6 characters", maxLength: { value: 12, message: "Password must be at most 12 characters" } } })} />
+              <input type="password" id="password" name="password" className="form-input" {...register("password", { required: "Password is required", minLength: { value: 6, message: "Password must be at least 6 characters" }, maxLength: { value: 12, message: "Password must be at most 12 characters" }})} />
               { errors.password && <span className="form-error">{errors.password.message}</span> }
             </div>
             <button type="submit" className="btn btn-primary">
