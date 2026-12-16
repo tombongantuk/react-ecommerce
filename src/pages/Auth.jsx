@@ -8,7 +8,7 @@ const Auth = () => {
   const [mode,setMode] = useState('signup');
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-  const { signUp,user,logout,login } = useContext(AuthContext);
+  const { signUp,login } = useContext(AuthContext);
   const { register, handleSubmit, formState: { errors } } = useForm();
   
   function onSubmit(data) {
@@ -29,8 +29,6 @@ const Auth = () => {
     <div className="page">
       <div className="container">
         <div className="auth-container">
-          {user && <p className="success-message">User logged in as {user.email}</p>}
-          <button onClick={()=>logout()}>logout</button>
           <h1 className="page-title">
             { mode==="signup" ? "Sign Up" : "Log In" }
           </h1>
